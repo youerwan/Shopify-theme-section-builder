@@ -131,3 +131,6 @@ Test desktop, tablet, and mobile:
 - “已嵌入模板” is used only when a target JSON template or section group references the section type.
 - “已推送远程主题” is used only after a successful verified deployment.
 - Unverified or unexecuted stages are clearly marked and never described as successful.
+- An uninstalled completed Section asks for read-only theme-list permission before any remote list command is run, unless the user requested code only or declined installation.
+- An authorized theme list is displayed with stable numbers, names, IDs, roles, and a conspicuous LIVE marker before selection.
+- A numeric selection resolves to the same refreshed theme ID; installation is file-scoped, no-delete, backed up when replacing an existing file, and verified by a remote pull or content hash.

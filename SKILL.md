@@ -27,6 +27,8 @@ Use this skill for:
 
 Use `references/project-environment-detection.md` for the mandatory preflight project/connection check, `references/module-defaults.md` for short prompts, `references/whalebud-component-protocol.md` for mandatory component conventions, `references/text-content-typography.md` for visible Liquid content, per-role colors, responsive font sizes, and the standard top-header field/order contract, `references/accessibility-seo-performance.md` for accessibility, semantic HTML, section-level SEO, and performance requirements, and `references/post-build-receipt.md` for the mandatory final build receipt.
 
+Use `references/theme-installation-handoff.md` after a Section build or patch when the result is not yet installed into a verified Shopify theme. It defines the required permission request, numbered theme selection, scoped installation, backup, and post-push verification flow.
+
 ## Default technical target
 
 Unless the user says otherwise, assume:
@@ -311,6 +313,16 @@ Validate at least:
 
 Use the full checklist in `references/testing-checklist.md`.
 
+## Step 9: Hand off to a Shopify theme
+
+After completing and validating a Section file, inspect the current project classification again and determine whether the file is already inside a verified target theme. Unless the user requested code only, declined installation, or the Section was already installed and verified, continue with the stateful handoff in `references/theme-installation-handoff.md`:
+
+1. If read-only theme-list permission has not been granted, end the build response by asking one permission question. Do not run a remote theme-list command first.
+2. After permission is granted, use Shopify CLI or an approved connector to read the real theme list. Show a stable numbered list with theme name, ID, and role, visibly marking the live theme. Ask the user to reply with one number.
+3. Treat a valid number from that displayed list as authorization to install the generated Section into that exact theme. Refresh and resolve the theme by ID, back up any same-path remote file, push only the requested Section with deletion disabled, and verify the remote file after installation.
+
+Do not guess a theme, auto-select the only theme, publish a theme, modify a template, or broaden the push beyond the generated Section. A live theme may be installed to only when the user explicitly selects its displayed number. Do not ask for a second confirmation after a valid selection unless the resolved ID changed, the list became stale, or the scoped operation cannot be guaranteed.
+
 ## Debugging procedure
 
 When the user reports a problem:
@@ -373,6 +385,7 @@ For a new section, provide:
 8. Testing checklist
 9. Compatibility and risk notes
 10. Mandatory post-build receipt with the detected project type, local theme root, remote-connection evidence, module name, exact file path, preset name, measured file size, target theme, integration status, template embedding status, remote push status, validation evidence, and remaining manual steps
+11. Theme-installation handoff: permission question, numbered theme list, or verified installation result according to the current handoff state
 
 For a modification or bug fix, provide:
 
@@ -386,7 +399,7 @@ Do not provide disconnected code fragments unless the user explicitly requests o
 
 ## Mandatory post-build receipt
 
-Every completed build, patch, or installation response must end with the receipt defined in `references/post-build-receipt.md`. The receipt must include the Step 0 environment classification and distinguish a local theme from a remote-only connection. Measure actual saved file sizes when filesystem access exists. Distinguish these states instead of combining them:
+Every completed build, patch, or installation response must include the receipt defined in `references/post-build-receipt.md`. The receipt must include the Step 0 environment classification and distinguish a local theme from a remote-only connection. Measure actual saved file sizes when filesystem access exists. Distinguish these states instead of combining them:
 
 - code generated only
 - file written into the verified target theme repository
@@ -395,6 +408,8 @@ Every completed build, patch, or installation response must end with the receipt
 - section successfully pushed to a known remote Shopify theme
 
 Never claim successful embedding or deployment without direct verification. If the target theme name, theme ID, template, store domain, or deployment result is unavailable, write `未验证` or `未执行` rather than guessing.
+
+When the theme-installation handoff is pending, place the receipt before the handoff content. The final line of the response must be either the read-only permission question or the numbered theme-selection question. After a verified installation, the receipt may remain the end of the response.
 
 ## Completion standard
 
@@ -415,3 +430,4 @@ The work is complete only when:
 - Media and scripts follow the performance baseline and do not create avoidable CLS or unused third-party requests.
 - The project type, local theme root, and current Shopify remote-connection status were checked before editing.
 - The final response includes an evidence-based post-build receipt with measured file size and truthful theme integration/deployment status.
+- A completed but uninstalled Section enters the permission → numbered theme selection → scoped verified installation handoff unless the user requested code only or declined installation.

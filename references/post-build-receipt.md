@@ -1,6 +1,6 @@
 # Post-build Receipt
 
-Every build, modification, or installation task must end with a concise **构建完成回执**. This receipt is mandatory even when the implementation is only partially completed.
+Every build, modification, or installation task must include a concise **构建完成回执**. This receipt is mandatory even when the implementation is only partially completed. When theme installation is pending, place the receipt before the permission or numbered-selection question defined in `theme-installation-handoff.md`.
 
 ## Required fields
 
@@ -20,6 +20,7 @@ Report all of the following:
    - `已推送远程主题`: a real Shopify CLI/API push completed successfully to the named theme.
 9. **验证结果** — schema parse, Liquid/Theme Check, file existence, template reference, and push result when available.
 10. **未完成事项** — any manual editor addition, remote push, visual QA, or target-theme verification still required.
+11. **安装交接状态** — `无需安装`, `等待只读权限`, `等待主题序号`, `安装中`, `已验证安装`, or the exact blocker.
 
 ## Evidence rules
 
@@ -91,6 +92,7 @@ Use this compact format at the end of the response:
 - 已推送远程主题：未执行
 - 验证：Schema 通过；Theme Check 通过；多实例检查通过
 - 待完成：首页模板添加模块并进行真实设备视觉检查
+- 安装交接状态：已验证安装
 ```
 
-When a task fails or is incomplete, keep the same fields and state the exact blocker.
+When a task fails or is incomplete, keep the same fields and state the exact blocker. When the handoff state is `等待只读权限` or `等待主题序号`, the receipt is followed by exactly one corresponding question, and that question is the final line of the response.
